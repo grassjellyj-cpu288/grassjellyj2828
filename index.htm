@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>🙏 พระลึกลับแดนสยาม | ค้นหาพระเครื่องด้วยเสียงและ AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<button class="toggle-btn" onclick="toggleMode()">🌙 / ☀️</button>
+
+<div class="container">
+  <h1>🙏 พระลึกลับแดนสยาม</h1>
+  <p class="subtitle">พิมพ์หรือพูดคุยกับ AI เพื่อค้นหาพระเครื่อง</p>
+
+  <!-- Search & Voice Section -->
+  <div class="search-section">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="พิมพ์ชื่อพระ เช่น พระรอด, หลวงปู่ฝั้น, สายป่า หรือพูด..." autocomplete="off">
+      <button id="voiceBtn" class="voice-btn">🎤</button>
+      <button id="searchBtn">🔍 ค้นหา</button>
+    </div>
+    <div id="voiceStatus" class="voice-status"></div>
+  </div>
+
+  <!-- AI Chat Area -->
+  <div class="ai-chat-area">
+    <div id="aiMessage" class="ai-message">💬 พิมพ์หรือพูดคุยกับเราได้เลย เช่น "สวัสดี" "แนะนำหน่อย" "สายป่า"</div>
+  </div>
+
+  <!-- Filter Tabs (หมวดหมู่) -->
+  <div class="filter-tabs">
+    <button class="filter-chip active" data-filter="all">📿 ทั้งหมด</button>
+    <button class="filter-chip" data-filter="forest">🌲 สายกรรมฐาน</button>
+    <button class="filter-chip" data-filter="ancient">🏺 พระกรุ/โบราณ</button>
+    <button class="filter-chip" data-filter="master">🧘 พระเกจิอาจารย์</button>
+    <button class="filter-chip" data-filter="popular">💎 พระยอดนิยม</button>
+  </div>
+
+  <!-- Province Quick Links (ทุกจังหวัด) -->
+  <div class="province-links" id="provinceLinks"></div>
+
+  <!-- Category Quick Links -->
+  <div class="category-links">
+    <a href="#" class="cat-link" data-category="forest">🌲 พระป่าสายกรรมฐาน</a>
+    <a href="#" class="cat-link" data-category="ancient">🏺 พระโบราณ</a>
+    <a href="#" class="cat-link" data-category="master">☁ พระเกจิเก่า</a>
+    <a href="#" class="cat-link" data-category="popular">💾 พระยอดนิยม</a>
+  </div>
+
+  <!-- Amulet Grid -->
+  <div id="amuletGrid" class="amulet-grid"></div>
+
+  <div style="text-align: center;">
+    <a href="#" class="button" onclick="window.location.reload();return false;">🔄 เริ่มใหม่</a>
+  </div>
+</div>
+
+<script src="js/amulet-data.js"></script>
+<script src="js/ai-db.js"></script>
+<script src="js/ai-chat.js"></script>
+<script src="js/ai-engine.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+function toggleMode() { 
+  document.body.classList.toggle('light');
+  localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'light') {
+  document.body.classList.add('light');
+}
+
+// ✅ สร้างปุ่มจังหวัดอัตโนมัติ
+function renderProvinceLinks() {
+    const container = document.getElementById('provinceLinks');
+    if (!container) return;
+    
+    const provinces = getAllProvincesWithCount();
+    container.innerHTML = provinces.map(p => `
+        <a href="#" class="province-link" data-province="${p.province}">📍 ${p.province} (${p.count})</a>
+    `).join('');
+}
+
+// เมื่อโหลดหน้าให้แสดงปุ่มจังหวัด
+document.addEventListener('DOMContentLoaded', () => {
+    renderProvinceLinks();
+});
+</script>
+</body>
+</html>
